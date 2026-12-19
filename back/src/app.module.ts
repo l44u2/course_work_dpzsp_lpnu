@@ -12,6 +12,7 @@ import { SeatsModule } from './seats/seats.module.js';
 import { TicketsModule } from './tickets/tickets.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { MoviesService } from './movies/movies.service.js';
 
 @Module({
   imports: [
@@ -40,6 +41,6 @@ import { AuthModule } from './auth/auth.module.js';
     AuthModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, MoviesService],
 })
 export class AppModule {}
