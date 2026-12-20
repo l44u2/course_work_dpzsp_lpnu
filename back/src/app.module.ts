@@ -12,7 +12,7 @@ import { SeatsModule } from './seats/seats.module.js';
 import { TicketsModule } from './tickets/tickets.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
-import { MoviesService } from './movies/movies.service.js';
+import { ReportsModule } from './reports/reports.module.js';
 
 @Module({
   imports: [
@@ -27,7 +27,7 @@ import { MoviesService } from './movies/movies.service.js';
         password: config.getOrThrow<string>('DB_PASSWORD'),
         database: config.getOrThrow<string>('DB_DATABASE'),
         autoLoadEntities: true,
-        synchronize: true,
+        synchronize: config.get('NODE_ENV') === 'development' && config.get('DB_SYNCHRONIZE') === 'true',
       }),
     }),
     HallsModule,
@@ -39,8 +39,9 @@ import { MoviesService } from './movies/movies.service.js';
     TicketsModule,
     UsersModule,
     AuthModule,
+    ReportsModule,
   ],
   controllers: [AppController],
-  providers: [AppService, MoviesService],
+  providers: [AppService],
 })
 export class AppModule {}
