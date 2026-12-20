@@ -1,6 +1,6 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, ConflictException, NotFoundException } from '@nestjs/common';
 import { Movie } from './entities/movie.entity.js';
-import { Repository } from 'typeorm';
+import { Repository, QueryFailedError } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { CreateMovieDto } from './dto/createmovie.dto.js';
 import { UpdateMovieDto } from './dto/updatemovie.dto.js';
@@ -38,6 +38,16 @@ export class MoviesService {
 
     async deleteMovie(id: number): Promise<void> {
         const movie = await this.FindMovie(id);
-        await this.moviesRepository.remove(movie);
+
+        try {
+            await this.moviesRepository.remove(movie);
+        } catch (error) {
+            if (error instanceof QueryFailedError &&(error.driverError as { code?: string }).code === '23503') {
+                throw new ConflictException(
+                    'Cannot delete a movie with screenings',
+                );
+            }
+            throw error;
+        }
     }
 }

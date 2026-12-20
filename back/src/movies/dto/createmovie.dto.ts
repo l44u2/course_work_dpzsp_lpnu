@@ -1,4 +1,4 @@
-import {IsString, IsNotEmpty, IsInt, IsOptional, IsUrl, Min, MaxLength} from 'class-validator';
+import {IsString, IsNotEmpty, IsInt, IsOptional, IsUrl, Min, MaxLength, ValidateIf} from 'class-validator';
 
 export class CreateMovieDto {
   @IsString()
@@ -23,7 +23,7 @@ export class CreateMovieDto {
   @IsUrl()
   posterUrl?: string | null;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   ageRestriction?: number;

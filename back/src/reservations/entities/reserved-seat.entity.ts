@@ -37,7 +37,6 @@ export class ReservedSeat {
   @Column({ name: 'hall_id' })
   hallId!: number;
 
-  // All three pairs must match, even if a request supplies unrelated IDs.
   @ManyToOne(() => Reservation, (r) => r.reservedSeats, { nullable: false })
   @JoinColumn([
     { name: 'reservation_id', referencedColumnName: 'id' },

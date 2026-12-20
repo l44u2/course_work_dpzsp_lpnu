@@ -23,7 +23,6 @@ export class SeatCategory {
   @Column({ type: 'enum', enum: CategoryName, unique: true })
   name!: CategoryName;
 
-  // Amount in kopiykas.
   @Column()
   price!: number;
 
